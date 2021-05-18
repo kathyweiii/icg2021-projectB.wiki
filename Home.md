@@ -16,15 +16,143 @@ We separate the code of project into 6 parts:
 
 # FreeCameraEntity
 # PacmanScript
+We first set the variables and event we need.
+```C#
+ float speed = 5f;
+    Collider[] food;
+    int pointIndex = 1;
+    Vector3 LookDirection;
+    Quaternion targetLook;
+    bool havingFood = false;
+    bool noMoreFood = false;
+```
+When Pacman falls into Cage, it would start scanning the food in Cage and get the position of it.<br>
+SearchRadius only need to be bigger than the side length of Cage.
+```C#
+public void GetNearest(){
+        int SearchRadius = 50;
+        food = Physics.OverlapSphere(this.transform.position, SearchRadius, 1 << LayerMask.NameToLayer("food"));
+        if (food.Length > 0){
+            havingFood = true;}
+    }
+```
+When havingFood is true, Pacman would head to the first food.<br>
+Later on, when Pacman eats all the food in Cage, it would stop moving.
+```C#
+public void moveForward()
+    {
+        LookDirection = this.transform.position- food[pointIndex-1].transform.position;
+        targetLook = Quaternion.LookRotation(LookDirection);
+        this.transform.rotation = targetLook;
+        this.transform.Translate(Vector3.back * Time.deltaTime * speed);
+    }
+void Update()
+    {
+        if(havingFood == true)
+            moveForward();
+        if (noMoreFood)
+            speed = 0f;
+    }
+```
+We deal with triggers by the code below.<br>
+Since Pacman would first hit Cage, then foods, the first "if" is to check if Pacman fall into Cage.<br>
+The second "if" is to check if Pacman moves to the given food position.<br>
+The third "if" is to check if the food is the last one.<br>
+Otherwise, Pacman heads to the next food.
+```C#
+public void OnTriggerEnter(Collider other)
+    {
+        GameObject cage = GameObject.Find("cage");
+        CageScript cageScript = cage.GetComponent<CageScript>();
+        if (other.tag == "cage"){
+            GetNearest();}
+        if (other.transform.position == food[pointIndex-1].transform.position){
+            if (pointIndex == food.Length){
+                havingFood = false;
+                noMoreFood = true;
+                Destroy(other.gameObject);
+                cageScript.ChangeScore(-1);
+            }
+            else
+            {
+                Destroy(other.gameObject);
+                cageScript.ChangeScore(-1);
+                pointIndex++;
+            }
+        }
+      }
+```
+
 # CageScript
 
-Here we specify the Text and make the score display on the window.
+We first set the variables and event we need.
 
 ```C#
 [SerializeField] Text m_Score;
-public void ShowScore(int score)
-    {
-        m_Score.text = score.ToString();
-    }
+    public delegate void ScoreEvent(int score);
+    public event ScoreEvent OnScoreAdded = (s) => { };
+    private int score;
 ```
+Add the event and it's function to call.
+The ShowScore function would make the score display on the window.
+```C#
+void Awake(){
+        OnScoreAdded += HandleOnScoreAdded;}
+
+private void HandleOnScoreAdded(int score){
+        ShowScore(score);}
+
+public void ShowScore(int score){
+        m_Score.text = score.ToString();}
+```
+The code below is to make the score work.
+```C#
+   public void OnTriggerEnter(Collider other){
+        if (other.tag == "spirit"){
+            ChangeScore(1);
+            OnScoreAdded(score);}
+    }
+
+    public void OnTriggerExit(Collider other){
+        if (other.tag == "spirit"){
+            ChangeScore(-1); 
+            Debug.Log("Score:" + score);
+            OnScoreAdded(score);}
+    }
+
+    public void ChangeScore(int i){
+        score = score + i;
+        OnScoreAdded(score);}
+```
+
+
 # food
+
+This code would be added in spheres. <br>
+That's because when spheres hang into the cage, it's layer would be turned into "food" layer.<br>
+Since the Pacman would later eat all of food, we have to ensure the food won't roll.<br>
+That's, the sphere would be frozen when it hit the floor of cage.
+
+```C#
+public class food : MonoBehaviour
+{
+    Rigidbody m_Rigidbody;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        m_Rigidbody = this.gameObject.GetComponent<Rigidbody>();
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.name == "cage_floor")
+        {
+            m_Rigidbody.isKinematic = true;
+            this.gameObject.GetComponent<SphereCollider>().isTrigger = true;
+            this.gameObject.layer = LayerMask.NameToLayer("food");
+
+        }
+    }
+}
+```

@@ -16,6 +16,15 @@ We separate the code of project into 6 parts:
 # UI
 ## HangGame
 ## GameUI
+Here we specify the Text and make the score display on the window.
+
+```
+[SerializeField] Text m_Score;
+public void ShowScore(int score)
+    {
+        m_Score.text = score.ToString();
+    }
+```
 
 # FreeCameraEntity
 # PacmanScript

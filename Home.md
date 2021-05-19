@@ -175,7 +175,7 @@ void AttachOrDetachObject() {
         {
             // Create a configurable joint then joint them
             ConfigurableJoint joint = this.gameObject.AddComponent<ConfigurableJoint>();
-            joint.xMotion = ConfigurableJointMotion.Locked; // limited: 設定一個距離
+            joint.xMotion = ConfigurableJointMotion.Locked;
             joint.yMotion = ConfigurableJointMotion.Locked;
             joint.zMotion = ConfigurableJointMotion.Locked;
             joint.angularXMotion = ConfigurableJointMotion.Free;
@@ -215,7 +215,7 @@ void AttachOrDetachObject() {
     }       
 }
 ```
-
+It is also worth noting that here we use "tags" to distinguish different types of objects for the different behaviors when attaching and detaching. The connected anchor and the change of color is different depends on which type of object it is interacting with.
 
 ## Cable
 

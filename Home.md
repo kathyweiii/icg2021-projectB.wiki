@@ -28,6 +28,7 @@ void Update()
 ```
 
 ## Trolley
+1. Control
 The player can control the trolley to move by pressing Q or E. Here we set the rotating speed to 2.<br>
 To make sure that the movement of the trolley is always along the jib axis, we place it under the layer of Jib.
 

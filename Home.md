@@ -95,7 +95,32 @@ Angular Y Motion|Free
 Angular Z Motion|Free
 
 **2. Control (script)**<br>
+Originally, we try to control the up and down movement by setting the hook's position. However, we notice that if we want to simulate the suspension system with the swaying motion, the parameter "isKinematic" in the rigid body of the hook must be set to false. To solve this issue, we try to manipulate the linear limit of the joint between the trolley-joint-body and the hook.
+```C#
+public class TrolleyJointBody : MonoBehaviour {
 
+    const float MOVE_SPEED = 2f;
+
+    void Start() {
+        var limit = this.GetComponent<ConfigurableJoint>().linearLimit;
+        limit.limit = 0;
+    }
+    
+    void Update() {
+
+        // Control
+        var limit = this.GetComponent<ConfigurableJoint>().linearLimit;
+        
+        if (Input.GetKey(KeyCode.UpArrow)) {
+            limit.limit -= MOVE_SPEED * Time.deltaTime;
+            this.GetComponent<ConfigurableJoint>().linearLimit = limit;
+        } else if (Input.GetKey(KeyCode.DownArrow)) {
+            limit.limit += MOVE_SPEED * Time.deltaTime;
+            this.GetComponent<ConfigurableJoint>().linearLimit = limit;
+        }
+    }
+}
+```
 
 ## Hook
 ## Cable

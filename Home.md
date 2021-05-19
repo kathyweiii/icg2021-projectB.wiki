@@ -80,7 +80,7 @@ Angular Y Motion|Free
 Angular Z Motion|Free
 
 ## TrolleyJointBody
-This is the object we create to connect between trolley and hook.<br>
+This is the object we create to connect between trolley and hook.<br><br>
 **1. Configurable Joint**<br>
 The following table specifies some parameters we have adjusted:<br>
 

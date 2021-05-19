@@ -164,7 +164,7 @@ void RecoverDetectedObject() {
 ```
 
 **2. Attach and Detach**<br>
-The space key is to execute the AttachOrDetachObject function.<br>
+Pressing the space key can execute the AttachOrDetachObject function.<br>
 When attaching objects, we generate a configurable joint to connect the hook and the detected object. And when detaching objects, we destroy this configurable joint so the connection will no longer exist.
 ```C#
 void AttachOrDetachObject() {

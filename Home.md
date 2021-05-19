@@ -8,12 +8,66 @@ We separate the code of project into 6 parts:
 
 # Hang
 We build up a physics model of a standard tower crane including tower mast, jib, trolley and hook.
-## Cable
-## TrolleyJointBody
-## Hook
-## Jib
-## Trolley
 
+## Jib
+The player can control the jib to rotate by pressing left arrow or right arrow. Here we set the rotating speed to 10.
+```C#
+const float MOVE_SPEED = 10f;
+
+void Update()
+{
+    if (Input.GetKey(KeyCode.LeftArrow))
+    {
+        this.transform.Rotate(0, -MOVE_SPEED * Time.deltaTime, 0);
+    }
+    else if (Input.GetKey(KeyCode.RightArrow))
+    {
+        this.transform.Rotate(0, MOVE_SPEED * Time.deltaTime, 0);
+    }
+}
+```
+
+## Trolley
+The player can control the trolley to move by pressing Q or E. Here we set the rotating speed to 2.<br>
+To make sure that the movement of the trolley is always along the jib axis, we place it under the layer of Jib.
+
+```C#
+public class Trolley : MonoBehaviour
+{
+
+    const float MOVE_SPEED = 2f;
+    const float MAX_LIMIT = -0.01119985f;
+    const float MIN_LIMIT = -0.1710316f;
+    float m_Position;
+
+    void Update()
+    {
+
+        m_Position = this.transform.localPosition.y;
+
+        if (Input.GetKey(KeyCode.Q))
+        {
+            if (m_Position < MAX_LIMIT)
+            {
+                this.transform.Translate(0, 0, -MOVE_SPEED * Time.deltaTime);
+            }
+        }
+        else if (Input.GetKey(KeyCode.E))
+        {
+            if (m_Position > MIN_LIMIT)
+            {
+                this.transform.Translate(0, 0, MOVE_SPEED * Time.deltaTime);
+            }
+        }
+    }
+}
+```
+The constant variable MAX_LIMIT and MIN_LIMIT can make sure the movement of the trolley will not go exceed the range of the jib.
+
+## TrolleyJointBody
+
+## Hook
+## Cable
 
 # FreeCameraEntity
 The camera angle can be controlled by moving the mouse.<br>

@@ -125,7 +125,7 @@ public class TrolleyJointBody : MonoBehaviour {
 ## Hook
 The hook is used to detect and lift other objects. We divide the functions into two parts below.<br><br>
 
-**2. Detection**<br>
+**1. Detection**<br>
 We use a ray to detect if there are objects under the hook within a distance of 1.<br>
 Once the object is detected, it will be turned into yellow until the hook leaves.
 ```C#
@@ -163,6 +163,59 @@ void RecoverDetectedObject() {
     }
 }
 ```
+
+**2. Attach and Detach**<br>
+The space key is to execute the AttachOrDetachObject function.<br>
+When attaching objects, we generate a configurable joint to connect the hook and the detected object. And when detaching objects, we destroy this configurable joint so the connection will no longer exist.
+```C#
+void AttachOrDetachObject() {
+    if (m_JointForObject == null)
+    { // Attach
+        if (m_DetectedObject != null)
+        {
+            // Create a configurable joint then joint them
+            ConfigurableJoint joint = this.gameObject.AddComponent<ConfigurableJoint>();
+            joint.xMotion = ConfigurableJointMotion.Locked; // limited: 設定一個距離
+            joint.yMotion = ConfigurableJointMotion.Locked;
+            joint.zMotion = ConfigurableJointMotion.Locked;
+            joint.angularXMotion = ConfigurableJointMotion.Free;
+            joint.angularYMotion = ConfigurableJointMotion.Free;
+            joint.angularZMotion = ConfigurableJointMotion.Free;
+
+
+            joint.autoConfigureConnectedAnchor = false;
+            if (m_DetectedObject.tag == "pacman") {
+                joint.connectedAnchor = new Vector3(0f, 0f, 0f);
+            }
+            if (m_DetectedObject.tag == "spirit") {
+                joint.connectedAnchor = new Vector3(0f, 0.7f, 0f);
+            }
+                
+            
+
+            joint.connectedBody = m_DetectedObject.GetComponent<Rigidbody>();
+
+            m_JointForObject = joint;
+
+            if (m_DetectedObject.tag == "spirit")
+            {
+                m_DetectedObject.GetComponent<MeshRenderer>().material.color = Color.red;
+            }
+            m_DetectedObject = null;
+        }
+    }
+    else
+    { // Detach
+        if (m_JointForObject.tag == "spirit")
+        {
+            m_JointForObject.connectedBody.GetComponent<MeshRenderer>().material.color = Color.white;
+        }
+        GameObject.Destroy(m_JointForObject);
+        m_JointForObject = null;
+    }       
+}
+```
+
 
 ## Cable
 

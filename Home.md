@@ -28,7 +28,7 @@ void Update()
 ```
 
 ## Trolley
-**1. Control**<br>
+**1. Control (Script)**<br>
 The player can control the trolley to move by pressing Q or E. Here we set the rotating speed to 2.<br>
 To make sure that the movement of the trolley is always along the jib axis, we place it under the layer of Jib.
 
@@ -63,7 +63,13 @@ public class Trolley : MonoBehaviour
     }
 }
 ```
-The constant variable MAX_LIMIT and MIN_LIMIT can make sure the movement of the trolley will not go exceed the range of the jib.
+The constant variable MAX_LIMIT and MIN_LIMIT can make sure the movement of the trolley will not go exceed the range of the jib.<br>
+
+**2. Configurable Joint**<br>
+We add a configurable joint on this game object and set the connected body as "trolley-joint-body", which is the game object we create to connect the trolley and the hook.<br>
+The following table specifies some parameters we have adjusted:<br>
+|Connected Body|trolley-joint-body|
+|X Motion|Locked|
 
 ## TrolleyJointBody
 

@@ -91,7 +91,8 @@ public void OnTriggerEnter(Collider other)
     GameObject cage = GameObject.Find("cage");
     CageScript cageScript = cage.GetComponent<CageScript>();
     if (other.tag == "cage"){
-        GetNearest();}
+        GetNearest();
+    }
     if (other.transform.position == food[pointIndex-1].transform.position){
         if (pointIndex == food.Length){
             havingFood = false;

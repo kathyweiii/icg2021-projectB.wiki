@@ -70,7 +70,7 @@ We add a configurable joint on this game object and set the connected body as "t
 The following table specifies some parameters we have adjusted:<br>
 
   Parameters  |    Adjustment
---------------|------------------
+--------------|:----------------:
 Connected Body|trolley-joint-body
 X Motion      |Locked
 Y Motion      |Locked

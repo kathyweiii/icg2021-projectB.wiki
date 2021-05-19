@@ -7,6 +7,7 @@ We separate the code of project into 6 parts:
 * food
 
 # Hang
+We build up a physics model of a standard tower crane including tower mast, jib, trolley and hook.
 ## Cable
 ## TrolleyJointBody
 ## Hook
@@ -39,6 +40,7 @@ void Update() {
     }
 }
 ```
+This free-camera-entity is placed under the layer of the jib to simulate the operator's view from the cabin.
 
 # PacmanScript
 We first set the variables and event we need.

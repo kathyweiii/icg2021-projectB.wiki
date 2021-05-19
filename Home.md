@@ -1,5 +1,5 @@
 We separate the code of project into 6 parts:
-* Hang(#Hang)
+* Hang
 * PrimitiveGenerator
 * FreeCameraEntity
 * PacmanScript

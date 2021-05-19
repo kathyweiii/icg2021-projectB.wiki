@@ -28,7 +28,7 @@ void Update()
 ```
 
 ## Trolley
-**1. Control (Script)**<br>
+**1. Control (script)**<br>
 The player can control the trolley to move by pressing Q or E. Here we set the rotating speed to 2.<br>
 To make sure that the movement of the trolley is always along the jib axis, we place it under the layer of Jib.
 
@@ -70,7 +70,7 @@ We add a configurable joint on this game object and set the connected body as "t
 The following table specifies some parameters we have adjusted:<br>
 
 Parameters|Adjustment
-:-------------:|:----------------:
+:------------:|:----------------:
 Connected Body|trolley-joint-body
 X Motion|Locked
 Y Motion|Locked
@@ -79,8 +79,23 @@ Angular X Motion|Free
 Angular Y Motion|Free
 Angular Z Motion|Free
 
-
 ## TrolleyJointBody
+This is the object we create to connect between trolley and hook.<br>
+**1. Configurable Joint**<br>
+The following table specifies some parameters we have adjusted:<br>
+
+Parameters|Adjustment
+:------------:|:-------:
+Connected Body|hook
+X Motion|Limited
+Y Motion|Limited
+Z Motion|Limited
+Angular X Motion|Free
+Angular Y Motion|Free
+Angular Z Motion|Free
+
+**2. Control (script)**<br>
+
 
 ## Hook
 ## Cable

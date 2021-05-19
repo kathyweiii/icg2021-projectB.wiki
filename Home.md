@@ -215,9 +215,25 @@ void AttachOrDetachObject() {
     }       
 }
 ```
-It is also worth noting that here we use "tags" to distinguish different types of objects for the different behaviors when attaching and detaching. The connected anchor and the change of color is different depends on which type of object it is interacting with.
+It is also worth noting that here we use "tags" to distinguish different types of objects for the different behaviors when attaching and detaching. The connected anchor and the change of color is different depends on which type of object it interacts with.
 
 ## Cable
+To simulate the tower crane's suspension system, we add a line renderer between the hook and the trolley. The two points of the line is set at the position of the hook and the trolley anytime.
+```C#
+public class Cable : MonoBehaviour {
+    [SerializeField] GameObject hook;
+    [SerializeField] GameObject trolley;
+    
+    void Start() {
+        this.GetComponent<LineRenderer>().material.color = Color.black;
+    }
+    
+    void Update() {
+        this.GetComponent<LineRenderer>().SetPosition(0, trolley.transform.position);
+        this.GetComponent<LineRenderer>().SetPosition(1, hook.transform.position);
+    }
+}
+```
 
 # FreeCameraEntity
 The camera angle can be controlled by moving the mouse.<br>

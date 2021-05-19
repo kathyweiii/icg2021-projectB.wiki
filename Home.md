@@ -72,6 +72,12 @@ The following table specifies some parameters we have adjusted:<br>
   Parameters  |    Adjustment
 --------------|------------------
 Connected Body|trolley-joint-body
+X Motion      |Locked
+Y Motion      |Locked
+Z Motion      |Locked
+Angular X Motion      |Free
+Angular Y Motion      |Free
+Angular Z Motion      |Free
 
 
 ## TrolleyJointBody

@@ -69,15 +69,15 @@ The constant variable MAX_LIMIT and MIN_LIMIT can make sure the movement of the 
 We add a configurable joint on this game object and set the connected body as "trolley-joint-body", which is the game object we create to connect the trolley and the hook.<br>
 The following table specifies some parameters we have adjusted:<br>
 
-  Parameters  |    Adjustment
---------------|:----------------:
+Parameters|Adjustment
+:-------------:|:----------------:
 Connected Body|trolley-joint-body
-X Motion      |Locked
-Y Motion      |Locked
-Z Motion      |Locked
-Angular X Motion      |Free
-Angular Y Motion      |Free
-Angular Z Motion      |Free
+X Motion|Locked
+Y Motion|Locked
+Z Motion|Locked
+Angular X Motion|Free
+Angular Y Motion|Free
+Angular Z Motion|Free
 
 
 ## TrolleyJointBody

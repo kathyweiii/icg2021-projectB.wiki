@@ -123,6 +123,47 @@ public class TrolleyJointBody : MonoBehaviour {
 ```
 
 ## Hook
+The hook is used to detect and lift other objects. We divide the functions into two parts below.<br><br>
+
+**2. Detection**<br>
+We use a ray to detect if there are objects under the hook within a distance of 1.<br>
+Once the object is detected, it will be turned into yellow until the hook leaves.
+```C#
+void DetectObjects() {
+    Ray ray = new Ray(this.transform.position, Vector3.down);
+    RaycastHit hit;
+
+    if (Physics.Raycast(ray, out hit, ATTACH_DISTANCE)) {
+        if (m_DetectedObject == hit.collider.gameObject) {
+            return;
+        }
+        RecoverDetectedObject();
+
+        if (hit.collider.gameObject.tag == "spirit" || hit.collider.gameObject.tag == "pacman")
+        {
+            MeshRenderer renderer = hit.collider.GetComponent<MeshRenderer>();
+            if (renderer != null)
+            {
+                renderer.material.color = Color.yellow;
+                m_DetectedObject = hit.collider.gameObject;
+            }
+        }
+    } else {
+        RecoverDetectedObject();
+    }
+}
+
+void RecoverDetectedObject() {
+    if (m_DetectedObject != null) {
+        if (m_DetectedObject.tag == "spirit")
+        {
+            m_DetectedObject.GetComponent<MeshRenderer>().material.color = Color.white;
+        }
+        m_DetectedObject = null;
+    }
+}
+```
+
 ## Cable
 
 # FreeCameraEntity

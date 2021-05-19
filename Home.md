@@ -15,44 +15,70 @@ We separate the code of project into 6 parts:
 
 
 # FreeCameraEntity
+The camera angle can be controlled by moving the mouse.<br>
+To do this, we first get the player's mouse position using a variable called "m_MousePosition".<br>
+```C#
+void Start() {
+    m_MousePosition = Input.mousePosition;
+}
+```
+The following code shows the angular transformation. The if-else statement states that this will be triggered only when the player is pressing the left button.<br>
+```C#
+void Update() {
+    // Solve mouse movement issue by left button
+    if(Input.GetMouseButtonDown(0)) {
+        m_MousePosition = Input.mousePosition;
+    } else if(Input.GetMouseButton(0)) {
+        Vector3 mouseDeltaPosition = m_MousePosition - Input.mousePosition;
+
+        m_HorizontalAngle += mouseDeltaPosition.x * 0.1f;
+        m_VerticalAngle = Mathf.Clamp(m_VerticalAngle - mouseDeltaPosition.y * 0.1f, -89f, 89f);
+        this.transform.localEulerAngles = new Vector3(m_VerticalAngle, m_HorizontalAngle, 0f);
+
+        m_MousePosition = Input.mousePosition;
+    }
+}
+```
+
 # PacmanScript
 We first set the variables and event we need.
 ```C#
- float speed = 5f;
-    Collider[] food;
-    int pointIndex = 1;
-    Vector3 LookDirection;
-    Quaternion targetLook;
-    bool havingFood = false;
-    bool noMoreFood = false;
+float speed = 5f;
+Collider[] food;
+int pointIndex = 1;
+Vector3 LookDirection;
+Quaternion targetLook;
+bool havingFood = false;
+bool noMoreFood = false;
 ```
 When Pacman falls into Cage, it would start scanning the food in Cage and get the position of it.<br>
 SearchRadius only need to be bigger than the side length of Cage.
 ```C#
-public void GetNearest(){
-        int SearchRadius = 50;
-        food = Physics.OverlapSphere(this.transform.position, SearchRadius, 1 << LayerMask.NameToLayer("food"));
-        if (food.Length > 0){
-            havingFood = true;}
+public void GetNearest() {
+    int SearchRadius = 50;
+    food = Physics.OverlapSphere(this.transform.position, SearchRadius, 1 << LayerMask.NameToLayer("food"));
+    if (food.Length > 0){
+        havingFood = true;
     }
+}
 ```
 When havingFood is true, Pacman would head to the first food.<br>
 Later on, when Pacman eats all the food in Cage, it would stop moving.
 ```C#
 public void moveForward()
-    {
-        LookDirection = this.transform.position- food[pointIndex-1].transform.position;
-        targetLook = Quaternion.LookRotation(LookDirection);
-        this.transform.rotation = targetLook;
-        this.transform.Translate(Vector3.back * Time.deltaTime * speed);
-    }
+{
+    LookDirection = this.transform.position- food[pointIndex-1].transform.position;
+    targetLook = Quaternion.LookRotation(LookDirection);
+    this.transform.rotation = targetLook;
+    this.transform.Translate(Vector3.back * Time.deltaTime * speed);
+}
 void Update()
-    {
-        if(havingFood == true)
-            moveForward();
-        if (noMoreFood)
-            speed = 0f;
-    }
+{
+    if(havingFood == true)
+        moveForward();
+    if (noMoreFood)
+        speed = 0f;
+}
 ```
 We deal with triggers by the code below.<br>
 Since Pacman would first hit Cage, then foods, the first "if" is to check if Pacman fall into Cage.<br>
@@ -61,26 +87,26 @@ The third "if" is to check if the food is the last one.<br>
 Otherwise, Pacman heads to the next food.
 ```C#
 public void OnTriggerEnter(Collider other)
-    {
-        GameObject cage = GameObject.Find("cage");
-        CageScript cageScript = cage.GetComponent<CageScript>();
-        if (other.tag == "cage"){
-            GetNearest();}
-        if (other.transform.position == food[pointIndex-1].transform.position){
-            if (pointIndex == food.Length){
-                havingFood = false;
-                noMoreFood = true;
-                Destroy(other.gameObject);
-                cageScript.ChangeScore(-1);
-            }
-            else
-            {
-                Destroy(other.gameObject);
-                cageScript.ChangeScore(-1);
-                pointIndex++;
-            }
+{
+    GameObject cage = GameObject.Find("cage");
+    CageScript cageScript = cage.GetComponent<CageScript>();
+    if (other.tag == "cage"){
+        GetNearest();}
+    if (other.transform.position == food[pointIndex-1].transform.position){
+        if (pointIndex == food.Length){
+            havingFood = false;
+            noMoreFood = true;
+            Destroy(other.gameObject);
+            cageScript.ChangeScore(-1);
         }
-      }
+        else
+        {
+            Destroy(other.gameObject);
+            cageScript.ChangeScore(-1);
+            pointIndex++;
+        }
+    }
+}
 ```
 
 # CageScript
@@ -89,40 +115,46 @@ We first set the variables and event we need.
 
 ```C#
 [SerializeField] Text m_Score;
-    public delegate void ScoreEvent(int score);
-    public event ScoreEvent OnScoreAdded = (s) => { };
-    private int score;
+public delegate void ScoreEvent(int score);
+public event ScoreEvent OnScoreAdded = (s) => { };
+private int score;
 ```
 Add the event and it's function to call.
 The ShowScore function would make the score display on the window.
 ```C#
 void Awake(){
-        OnScoreAdded += HandleOnScoreAdded;}
+    OnScoreAdded += HandleOnScoreAdded;
+}
 
 private void HandleOnScoreAdded(int score){
-        ShowScore(score);}
+    ShowScore(score);
+}
 
 public void ShowScore(int score){
-        m_Score.text = score.ToString();}
+    m_Score.text = score.ToString();
+}
 ```
 The code below is to make the score work.
 ```C#
-   public void OnTriggerEnter(Collider other){
-        if (other.tag == "spirit"){
-            ChangeScore(1);
-            OnScoreAdded(score);}
+public void OnTriggerEnter(Collider other){
+    if (other.tag == "spirit"){
+        ChangeScore(1);
+        OnScoreAdded(score);
     }
+}
 
-    public void OnTriggerExit(Collider other){
-        if (other.tag == "spirit"){
-            ChangeScore(-1); 
-            Debug.Log("Score:" + score);
-            OnScoreAdded(score);}
+public void OnTriggerExit(Collider other){
+    if (other.tag == "spirit"){
+        ChangeScore(-1); 
+        Debug.Log("Score:" + score);
+        OnScoreAdded(score);
     }
+}
 
-    public void ChangeScore(int i){
-        score = score + i;
-        OnScoreAdded(score);}
+public void ChangeScore(int i){
+    score = score + i;
+    OnScoreAdded(score);
+}
 ```
 
 

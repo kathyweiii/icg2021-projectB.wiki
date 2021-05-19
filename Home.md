@@ -123,8 +123,7 @@ public class TrolleyJointBody : MonoBehaviour {
 ```
 
 ## Hook
-The hook is used to detect and lift other objects. We divide the functions into two parts below.<br><br>
-
+The hook is used to detect and lift other objects. We divide the functions into two parts below.<br>
 **1. Detection**<br>
 We use a ray to detect if there are objects under the hook within a distance of 1.<br>
 Once the object is detected, it will be turned into yellow until the hook leaves.
